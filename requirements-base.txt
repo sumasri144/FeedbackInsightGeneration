@@ -1,0 +1,12 @@
+torch
+transformers
+sentence-transformers
+chromadb
+rank_bm25
+scikit-learn
+pandas
+jupyterlab
+matplotlib
+seaborn
+mlflow
+

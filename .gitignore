@@ -1,0 +1,33 @@
+# data
+data/
+
+# notes
+app/notes/
+
+.ipynb_checkpoints/
+
+# Container configuration files
+.devcontainer/
+
+# Python cache and other temporary files
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Models and databases
+hf_cache/
+chroma_db/
+chroma_db_v2/
+
+# MLflow local tracking data
+mlruns/
+mlflow.db
+*.db
+
+# Personal / local-only notes - not part of the shipped project
+RESUME_PREP_NOTES.md
+
+# Local tool/session artifacts - never part of the project
+.claude/
+

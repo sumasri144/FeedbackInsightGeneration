@@ -1,0 +1,32 @@
+name: Tests
+
+# Runs the pytest suite (consistency-score logic, RRF fusion, filter building) on every push
+# and pull request, so a broken change to the scoring/retrieval logic fails CI instead of only
+# being noticed later. Does not need the Kaggle dataset or a GROQ_API_KEY - the unit tests
+# exercise pure logic only, not the full pipeline or the LLM calls.
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Install dependencies
+        # test_vector_engine.py imports vector_engine.py, which imports chromadb/rank_bm25/
+        # sentence-transformers at module level, so the full stack is needed just to import it -
+        # even though the tests themselves never instantiate VectorEngine or download a model.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-base.txt
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest

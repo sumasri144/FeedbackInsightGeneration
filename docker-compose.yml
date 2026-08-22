@@ -1,0 +1,19 @@
+services:
+  nlp_app:
+    build: .
+    volumes:
+      - .:/app
+      - ./hf_cache:/root/.cache/huggingface # Cache for Hugging Face models (for note downloading models every time)
+      - ./chroma_db_v2:/app/chroma_db_v2
+    env_file:
+      - .env
+    ports:
+      - "8501:8501" # Streamlit default port
+      - "8888:8888" # JupyterLab default port
+      - "5000:5000"    # MLflow (opsiyonel)
+    # No `command:` override -> uses the Dockerfile's CMD (streamlit run app/main.py),
+    # so `docker-compose up --build` matches the README's "How to Run" instructions.
+    # To open JupyterLab instead (e.g. to re-run preprocessing.ipynb), run:
+    #   docker compose exec nlp_app jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
+    tty: true
+    stdin_open: true

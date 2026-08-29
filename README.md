@@ -1,4 +1,4 @@
-# ReviewLens: Hybrid NLP & RAG-Based Customer Intelligence System
+# Feedback Insight Generation : ReviewLens, Hybrid NLP & RAG-Based Customer Intelligence System
 
 I built **ReviewLens** to turn unstructured e-commerce customer feedback into actionable business intelligence. It combines traditional NLP, transformer-based sentiment analysis, and a Large Language Model (LLM) through RAG (Retrieval-Augmented Generation) to surface the specific, evidence-backed root causes behind customer complaints — and to catch the reviews a simple star-rating average quietly misses.
 
